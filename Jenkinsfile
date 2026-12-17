@@ -38,7 +38,9 @@ pipeline {
 
         stage('5. Push to Docker Hub') {
             steps {
+                bat 'docker login -u reshik2006 -p YOUR_DOCKERHUB_PASSWORD_OR_TOKEN'
                 bat "docker push ${DOCKER_IMAGE}:latest"
+                bat 'docker logout'
             }
         }
     }
