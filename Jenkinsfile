@@ -1,29 +1,29 @@
 pipeline {
     agent any
 
-     tools {
+    tools {
         maven 'Maven-3.10'
     }
 
+    environment {
+        DOCKER_IMAGE = "YOUR_DOCKERHUB_USERNAME/shape-area"
+    }
 
     stages {
         stage('1. Checkout Code') {
             steps {
-                // Pulls the latest code from your GitHub repository
                 checkout scm
             }
         }
 
         stage('2. Build & JUnit Tests') {
             steps {
-                // Compiles App.java, runs AppTest.java, and packages the .jar file
                 bat 'mvn clean package'
             }
         }
 
         stage('3. SonarQube Analysis') {
             steps {
-                // 'SonarQube-Server' must match the name configured in Jenkins -> System
                 withSonarQubeEnv('SonarQube-Server') {
                     bat 'mvn sonar:sonar'
                 }
@@ -32,15 +32,17 @@ pipeline {
 
         stage('4. Build Docker Image') {
             steps {
-                // Builds the Docker image using your Dockerfile
-                bat 'docker build -t shape-area:latest .'
+                bat "docker build -t ${DOCKER_IMAGE}:latest ."
             }
         }
 
-        stage('5. Run Docker Container') {
+        stage('5. Push to Docker Hub') {
             steps {
-                // Runs the container and prints your Circle and Square outputs to the console
-                bat 'docker run --rm shape-area:latest'
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
+                    bat "docker push ${DOCKER_IMAGE}:latest"
+                    bat 'docker logout'
+                }
             }
         }
     }
