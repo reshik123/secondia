@@ -6,7 +6,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = "YOUR_ACTUAL_USERNAME/shape-area"
+        DOCKER_IMAGE = "reshik2006/shape-area"
     }
 
     stages {
