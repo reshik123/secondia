@@ -1,3 +1,4 @@
+cat << 'EOF' > Jenkinsfile
 pipeline {
     agent any
 
@@ -38,12 +39,10 @@ pipeline {
 
         stage('5. Push to Docker Hub') {
             steps {
-                withCredentials([usernamePassword(credentialsId: 'dockerhub-credentials', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
-                    bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
-                    bat "docker push ${DOCKER_IMAGE}:latest"
-                    bat 'docker logout'
-                }
+                bat "docker push ${DOCKER_IMAGE}:latest"
             }
         }
     }
 }
+EOF
+git add Jenkinsfile && git commit -m "Push directly using Docker Desktop login" && git push origin main
