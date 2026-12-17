@@ -1,10 +1,10 @@
 pipeline {
     agent any
 
-    tools {
-        // 'Maven' must match the exact name configured in Jenkins -> Global Tool Configuration
-        maven 'Maven'
+     tools {
+        maven 'Maven-3.10'
     }
+
 
     stages {
         stage('1. Checkout Code') {
