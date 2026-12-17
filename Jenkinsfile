@@ -45,4 +45,3 @@ pipeline {
     }
 }
 EOF
-git add Jenkinsfile && git commit -m "Push directly using Docker Desktop login" && git push origin main
